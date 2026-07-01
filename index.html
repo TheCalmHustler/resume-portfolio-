@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Prarthana R. Khamitkar — Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #0B0F14;
+    --bg-raised: #10161D;
+    --paper: #F2F0EA;
+    --signal: #3ED6B5;
+    --signal-dim: #22503F;
+    --alert: #E8A33D;
+    --slate: #8B96A3;
+    --slate-dim: #4A5560;
+    --line: #1E2830;
+    --radius: 2px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--bg);
+    color:var(--paper);
+    font-family:'Inter',sans-serif;
+    line-height:1.6;
+    overflow-x:hidden;
+  }
+  ::selection{background:var(--signal);color:var(--bg);}
+
+  h1,h2,h3{font-family:'Space Grotesk',sans-serif;font-weight:600;letter-spacing:-0.02em;}
+  .mono{font-family:'JetBrains Mono',monospace;}
+
+  a{color:inherit;text-decoration:none;}
+
+  .wrap{max-width:1080px;margin:0 auto;padding:0 32px;}
+
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:0.001ms !important;animation-iteration-count:1 !important;transition-duration:0.001ms !important;}
+  }
+
+  /* ---------- NAV ---------- */
+  nav{
+    position:fixed;top:0;left:0;right:0;z-index:100;
+    background:rgba(11,15,20,0.85);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  nav .wrap{
+    display:flex;justify-content:space-between;align-items:center;
+    height:64px;
+  }
+  .nav-mark{
+    font-family:'JetBrains Mono',monospace;
+    font-size:13px;color:var(--signal);
+    display:flex;align-items:center;gap:8px;
+  }
+  .nav-mark .dot{
+    width:6px;height:6px;border-radius:50%;
+    background:var(--signal);
+    animation:pulse 2.4s ease-in-out infinite;
+  }
+  @keyframes pulse{
+    0%,100%{opacity:1; box-shadow:0 0 0 0 rgba(62,214,181,0.5);}
+    50%{opacity:0.6; box-shadow:0 0 0 4px rgba(62,214,181,0);}
+  }
+  .nav-links{display:flex;gap:32px;font-size:14px;color:var(--slate);}
+  .nav-links a{transition:color 0.2s;}
+  .nav-links a:hover{color:var(--paper);}
+  .nav-links a:focus-visible, a:focus-visible{outline:2px solid var(--signal);outline-offset:3px;}
+  @media (max-width:640px){.nav-links{display:none;}}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    min-height:100vh;
+    display:flex;flex-direction:column;justify-content:center;
+    position:relative;
+    padding-top:64px;
+  }
+  #waveform{
+    position:absolute;inset:0;width:100%;height:100%;
+    opacity:0.55;
+  }
+  .hero-content{position:relative;z-index:2;}
+  .eyebrow{
+    font-family:'JetBrains Mono',monospace;
+    font-size:12px;letter-spacing:0.12em;text-transform:uppercase;
+    color:var(--signal);
+    margin-bottom:20px;
+    display:flex;align-items:center;gap:10px;
+  }
+  .eyebrow::before{
+    content:'';width:24px;height:1px;background:var(--signal);
+  }
+  .hero h1{
+    font-size:clamp(2.4rem, 6vw, 5rem);
+    line-height:0.98;
+    max-width:900px;
+  }
+  .hero h1 .accent{color:var(--signal);}
+  .hero p.lede{
+    max-width:560px;
+    margin-top:28px;
+    color:var(--slate);
+    font-size:17px;
+  }
+  .hero-cta{
+    margin-top:40px;
+    display:flex;gap:16px;flex-wrap:wrap;
+  }
+  .btn{
+    font-family:'JetBrains Mono',monospace;
+    font-size:13px;
+    padding:14px 24px;
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    transition:all 0.2s;
+    display:inline-flex;align-items:center;gap:8px;
+  }
+  .btn-primary{
+    background:var(--signal);color:var(--bg);border-color:var(--signal);
+  }
+  .btn-primary:hover{background:transparent;color:var(--signal);}
+  .btn-ghost:hover{border-color:var(--signal);color:var(--signal);}
+
+  .scroll-cue{
+    position:absolute;bottom:36px;left:0;right:0;
+    display:flex;justify-content:center;
+    font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--slate-dim);
+    letter-spacing:0.1em;
+  }
+
+  /* ---------- SECTION shared ---------- */
+  section{padding:110px 0;border-top:1px solid var(--line);}
+  .sec-head{
+    display:flex;justify-content:space-between;align-items:baseline;
+    margin-bottom:56px;flex-wrap:wrap;gap:12px;
+  }
+  .sec-num{
+    font-family:'JetBrains Mono',monospace;color:var(--slate-dim);font-size:13px;
+  }
+  .sec-head h2{font-size:clamp(1.6rem,3vw,2.4rem);}
+
+  /* ---------- ABOUT ---------- */
+  .about-grid{
+    display:grid;grid-template-columns:1.3fr 1fr;gap:64px;
+  }
+  @media (max-width:800px){.about-grid{grid-template-columns:1fr;gap:40px;}}
+  .about-text p{color:#C7CDD3;font-size:16px;margin-bottom:16px;max-width:56ch;}
+  .about-text strong{color:var(--paper);font-weight:600;}
+
+  .fact-card{
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:20px 22px;
+    background:var(--bg-raised);
+    margin-bottom:12px;
+  }
+  .fact-card .k{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--slate);text-transform:uppercase;letter-spacing:0.08em;}
+  .fact-card .v{font-size:15px;margin-top:6px;}
+
+  /* ---------- SKILLS ---------- */
+  .skill-groups{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);}
+  @media (max-width:800px){.skill-groups{grid-template-columns:repeat(2,1fr);}}
+  .skill-group{background:var(--bg);padding:28px 24px;}
+  .skill-group h3{font-size:15px;color:var(--signal);margin-bottom:16px;font-family:'JetBrains Mono',monospace;font-weight:500;}
+  .skill-group ul{list-style:none;display:flex;flex-direction:column;gap:9px;}
+  .skill-group li{font-size:14px;color:#D6DADF;}
+
+  /* ---------- EXPERIENCE ---------- */
+  .exp-row{
+    display:grid;grid-template-columns:160px 1fr;gap:32px;
+    padding:28px 0;border-bottom:1px solid var(--line);
+  }
+  .exp-row:first-child{padding-top:0;}
+  .exp-row:last-child{border-bottom:none;}
+  @media (max-width:640px){.exp-row{grid-template-columns:1fr;gap:8px;}}
+  .exp-date{font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--slate);}
+  .exp-role{font-size:18px;font-weight:600;margin-bottom:4px;}
+  .exp-org{color:var(--signal);font-size:14px;margin-bottom:10px;}
+  .exp-desc{color:#C7CDD3;font-size:15px;max-width:60ch;}
+
+  /* ---------- PROJECTS ---------- */
+  .project{
+    border:1px solid var(--line);border-radius:var(--radius);
+    padding:36px;margin-bottom:24px;
+    background:var(--bg-raised);
+    position:relative;overflow:hidden;
+  }
+  .project-top{display:flex;justify-content:space-between;align-items:flex-start;gap:20px;flex-wrap:wrap;margin-bottom:18px;}
+  .project-tag{
+    font-family:'JetBrains Mono',monospace;font-size:11px;
+    padding:5px 10px;border-radius:20px;border:1px solid var(--signal-dim);
+    color:var(--signal);text-transform:uppercase;letter-spacing:0.06em;white-space:nowrap;
+  }
+  .project h3{font-size:22px;margin-bottom:8px;}
+  .project p{color:#C7CDD3;font-size:15px;max-width:64ch;margin-bottom:18px;}
+  .project ul{list-style:none;display:flex;flex-direction:column;gap:8px;margin-bottom:20px;}
+  .project li{font-size:14px;color:#C7CDD3;padding-left:18px;position:relative;}
+  .project li::before{content:'→';position:absolute;left:0;color:var(--signal);}
+  .stack{display:flex;flex-wrap:wrap;gap:8px;}
+  .stack span{
+    font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--slate);
+    border:1px solid var(--line);padding:4px 10px;border-radius:20px;
+  }
+
+  /* verdict badges for project 1, playing on the detection theme */
+  .verdict{
+    display:inline-flex;align-items:center;gap:6px;
+    font-family:'JetBrains Mono',monospace;font-size:11px;
+    padding:5px 10px;border-radius:20px;
+  }
+  .verdict.real{color:var(--signal);border:1px solid var(--signal-dim);}
+  .verdict.fake{color:var(--alert);border:1px solid #5C4322;}
+
+  /* ---------- CERT / LANG ---------- */
+  .split-grid{display:grid;grid-template-columns:1fr 1fr;gap:64px;}
+  @media (max-width:800px){.split-grid{grid-template-columns:1fr;gap:40px;}}
+  .list-row{
+    display:flex;justify-content:space-between;align-items:center;
+    padding:16px 0;border-bottom:1px solid var(--line);font-size:15px;
+  }
+  .list-row:last-child{border-bottom:none;}
+  .list-row .tag{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--slate);}
+
+  /* ---------- CONTACT ---------- */
+  .contact{
+    text-align:center;
+  }
+  .contact h2{font-size:clamp(2rem,5vw,3.2rem);margin-bottom:20px;}
+  .contact p{color:var(--slate);max-width:520px;margin:0 auto 40px;}
+  .contact-links{display:flex;justify-content:center;gap:16px;flex-wrap:wrap;}
+
+  footer{
+    padding:32px 0;text-align:center;
+    color:var(--slate-dim);font-family:'JetBrains Mono',monospace;font-size:12px;
+    border-top:1px solid var(--line);
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <div class="nav-mark"><span class="dot"></span>PRARTHANA.KHAMITKAR</div>
+    <div class="nav-links">
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#experience">Experience</a>
+      <a href="#projects">Projects</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<section class="hero">
+  <canvas id="waveform"></canvas>
+  <div class="wrap hero-content">
+    <div class="eyebrow">Signal vs. Noise</div>
+    <h1>Detecting what's <span class="accent">real</span>,<br>building what's <span class="accent">next</span>.</h1>
+    <p class="lede">AI/ML engineer &amp; full-stack developer from Bangalore, graduating 2026. I build systems that tell real from fake, and interfaces that make technology easier to use — from deepfake detection models to voice-controlled apps.</p>
+    <div class="hero-cta">
+      <a href="#projects" class="btn btn-primary">View Projects</a>
+      <a href="#contact" class="btn btn-ghost">Get in Touch</a>
+    </div>
+  </div>
+  <div class="scroll-cue">SCROLL ↓</div>
+</section>
+
+<section id="about">
+  <div class="wrap about-grid">
+    <div class="about-text">
+      <div class="sec-head" style="margin-bottom:28px;">
+        <span class="sec-num">01</span>
+        <h2>About</h2>
+      </div>
+      <p>I'm a <strong>Bachelor of Engineering graduate in Artificial Intelligence and Machine Learning</strong> from East West Institute of Technology, with a strong foundation in Python, SQL, frontend development, and data visualization.</p>
+      <p>Through academic and internship work, I've built AI systems and web applications end to end — from training multimodal deep learning models to shipping the interfaces people actually use. I'm quick to pick up new tools and enjoy the problem-solving that comes with each project.</p>
+      <p>Currently looking for an entry-level role as a <strong>Python Developer, SQL Developer, Frontend Developer, or Software Developer.</strong></p>
+    </div>
+    <div>
+      <div class="fact-card"><div class="k">Location</div><div class="v">Bangalore, Karnataka, India</div></div>
+      <div class="fact-card"><div class="k">Education</div><div class="v">B.E. — Artificial Intelligence &amp; Machine Learning, 2026</div></div>
+      <div class="fact-card"><div class="k">Languages Spoken</div><div class="v">English, Kannada, Hindi, Marathi</div></div>
+      <div class="fact-card"><div class="k">Contact</div><div class="v">prarthanachink@gmail.com<br>+91 70223 83114</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-num">02</span>
+      <h2>Technical Skills</h2>
+    </div>
+    <div class="skill-groups">
+      <div class="skill-group">
+        <h3>Languages</h3>
+        <ul><li>Python</li><li>SQL</li><li>JavaScript</li></ul>
+      </div>
+      <div class="skill-group">
+        <h3>Frontend</h3>
+        <ul><li>HTML5</li><li>CSS3</li><li>React.js</li></ul>
+      </div>
+      <div class="skill-group">
+        <h3>Backend</h3>
+        <ul><li>Django</li><li>MySQL</li></ul>
+      </div>
+      <div class="skill-group">
+        <h3>Data &amp; Tools</h3>
+        <ul><li>Power BI</li><li>Tableau</li><li>VS Code</li><li>Jupyter Notebook</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-num">03</span>
+      <h2>Experience</h2>
+    </div>
+    <div class="exp-row">
+      <div class="exp-date mono">2025 — 2026</div>
+      <div>
+        <div class="exp-role">Frontend Developer Intern</div>
+        <div class="exp-org">Pyspiders — Python Full Stack Internship</div>
+        <div class="exp-desc">Worked on "EchoEats — Food Delivery Using Voice Assistant," building the user-facing interface for a voice-controlled food ordering platform.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-num">04</span>
+      <h2>Projects</h2>
+    </div>
+
+    <div class="project">
+      <div class="project-top">
+        <div>
+          <h3>D.A.V.I.D — Deepfake Audio, Video &amp; Image Detection</h3>
+        </div>
+        <span class="project-tag">Final Year Project</span>
+      </div>
+      <p>A deep learning system that classifies media as real or GAN-generated across three modalities, combining computer vision and audio feature extraction into a single detection pipeline.</p>
+      <ul>
+        <li>Implemented CNN, RNN, LSTM, and 3D CNN models for multimodal detection</li>
+        <li>Used OpenCV for image processing, NumPy and Pandas for data handling</li>
+        <li>Applied Wav2Vec and PyDub for audio feature extraction</li>
+        <li>Evaluated predictions using Accuracy and F1-Score</li>
+      </ul>
+      <div style="margin-bottom:18px;display:flex;gap:10px;">
+        <span class="verdict real">● REAL</span>
+        <span class="verdict fake">● FAKE</span>
+      </div>
+      <div class="stack">
+        <span>Python</span><span>PyTorch</span><span>OpenCV</span><span>CNN</span><span>RNN</span><span>LSTM</span><span>3D CNN</span><span>Wav2Vec</span><span>PyDub</span>
+      </div>
+    </div>
+
+    <div class="project">
+      <div class="project-top">
+        <div>
+          <h3>EchoEats — Voice-Based Food Ordering System</h3>
+        </div>
+        <span class="project-tag">Internship Project</span>
+      </div>
+      <p>A voice-controlled food ordering web app letting users place orders hands-free, with a responsive frontend and a Django backend.</p>
+      <ul>
+        <li>Built a responsive user interface using HTML, CSS, JavaScript, and React.js</li>
+        <li>Developed the backend using Django, with data managed in MySQL</li>
+        <li>Enabled full food ordering through voice commands, no manual input required</li>
+      </ul>
+      <div class="stack">
+        <span>HTML</span><span>CSS</span><span>JavaScript</span><span>React.js</span><span>Django</span><span>MySQL</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="more">
+  <div class="wrap split-grid">
+    <div>
+      <div class="sec-head" style="margin-bottom:28px;">
+        <span class="sec-num">05</span>
+        <h2>Certificates</h2>
+      </div>
+      <div class="list-row"><span>Web Technologies &amp; Python</span><span class="tag">Ethnotech</span></div>
+      <div class="list-row"><span>Python Full Stack</span><span class="tag">Pyspiders</span></div>
+    </div>
+    <div>
+      <div class="sec-head" style="margin-bottom:28px;">
+        <span class="sec-num">06</span>
+        <h2>Beyond Code</h2>
+      </div>
+      <div class="list-row"><span>Reading Books</span><span class="tag">Interest</span></div>
+      <div class="list-row"><span>Creative &amp; Story Writing</span><span class="tag">Interest</span></div>
+      <div class="list-row"><span>Learning New Technologies</span><span class="tag">Interest</span></div>
+      <div class="list-row"><span>Communication, Teamwork, Adaptability</span><span class="tag">Soft Skills</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="contact">
+  <div class="wrap">
+    <div class="eyebrow" style="justify-content:center;">Let's Connect</div>
+    <h2>Open to entry-level roles<br>in dev &amp; AI/ML.</h2>
+    <p>Python Developer · SQL Developer · Frontend Developer · Software Developer</p>
+    <div class="contact-links">
+      <a href="mailto:prarthanachink@gmail.com" class="btn btn-primary">Email Me</a>
+      <a href="https://www.linkedin.com/in/prarthana-r-khamitkar-501771356" target="_blank" class="btn btn-ghost">LinkedIn</a>
+      <a href="tel:+917022383114" class="btn btn-ghost">+91 70223 83114</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  BANGALORE, KARNATAKA — BUILT WITH SIGNAL IN MIND
+</footer>
+
+<script>
+// Waveform / oscilloscope hero animation — ties to the audio-signal detection theme
+const canvas = document.getElementById('waveform');
+const ctx = canvas.getContext('2d');
+let w, h, dpr;
+const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+function resize(){
+  dpr = Math.min(window.devicePixelRatio || 1, 2);
+  w = canvas.offsetWidth;
+  h = canvas.offsetHeight;
+  canvas.width = w * dpr;
+  canvas.height = h * dpr;
+  ctx.setTransform(dpr,0,0,dpr,0,0);
+}
+window.addEventListener('resize', resize);
+resize();
+
+let t = 0;
+const lines = [
+  { amp: 26, freq: 0.012, speed: 0.014, color: 'rgba(62,214,181,0.5)', yOff: 0.42, width: 1.6 },
+  { amp: 14, freq: 0.02, speed: 0.021, color: 'rgba(62,214,181,0.22)', yOff: 0.58, width: 1 },
+  { amp: 8, freq: 0.035, speed: -0.017, color: 'rgba(232,163,61,0.18)', yOff: 0.5, width: 1 },
+];
+
+function draw(){
+  ctx.clearRect(0,0,w,h);
+  lines.forEach(line=>{
+    ctx.beginPath();
+    ctx.strokeStyle = line.color;
+    ctx.lineWidth = line.width;
+    const baseY = h * line.yOff;
+    for(let x=0; x<=w; x+=4){
+      const noise = Math.sin(x*line.freq + t*line.speed*10) * line.amp
+                  + Math.sin(x*line.freq*2.3 + t*line.speed*6) * (line.amp*0.35);
+      const y = baseY + noise;
+      if(x===0) ctx.moveTo(x,y); else ctx.lineTo(x,y);
+    }
+    ctx.stroke();
+  });
+  t += 1;
+  if(!reduceMotion) requestAnimationFrame(draw);
+}
+draw();
+</script>
+
+</body>
+</html>
